@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --yes)",
+      "Bash(Read \"C:\\\\Users\\\\hp\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-hp-Desktop-GDI-CityHub-gdi-citiyhub-prospector\\\\878470cc-2afc-42bc-ace4-e6b17b329ae7\\\\tasks\\\\b46tw7znh.output\")",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(npx next *)",
+      "Bash(npm run *)",
+      "Bash(start http://localhost:3000)",
+      "Bash(timeout 8)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
