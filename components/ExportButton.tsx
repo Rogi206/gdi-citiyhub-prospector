@@ -37,7 +37,7 @@ export default function ExportButton({ leads, selectedIds }: ExportButtonProps) 
       if (!exportRes.ok) throw new Error('Error al exportar')
       if (!leadsRes.ok) {
         const err = await leadsRes.json()
-        console.error('Supabase save error:', err)
+        alert(`Error al guardar en Supabase: ${JSON.stringify(err)}`)
       }
 
       const blob = await exportRes.blob()
