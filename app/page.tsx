@@ -157,8 +157,8 @@ export default function Home() {
       showToast(
         `${lead.name} auditado — Oportunidad: ${analysis?.opportunity_score ?? '?'}/100`
       )
-    } catch {
-      showToast('Error al auditar. Verifica tus API keys.')
+    } catch (err) {
+      showToast(`Error: ${err instanceof Error ? err.message : 'desconocido'}`)
     } finally {
       setAuditingIds((prev) => {
         const next = new Set(prev)
