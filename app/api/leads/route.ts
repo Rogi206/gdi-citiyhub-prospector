@@ -27,9 +27,12 @@ export async function POST(req: NextRequest) {
   const body = await req.json()
   const leads = Array.isArray(body) ? body : [body]
 
+  // Strip client-side id (Google Place ID string) — Supabase generates its own UUID
+  const leadsToSave = leads.map(({ id: _id, ...lead }) => lead)
+
   const { data, error } = await supabaseAdmin
     .from('leads')
-    .upsert(leads, { onConflict: 'place_id,user_id', ignoreDuplicates: false })
+    .upsert(leadsToSave, { onConflict: 'place_id,user_id', ignoreDuplicates: false })
     .select()
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })

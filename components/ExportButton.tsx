@@ -21,7 +21,7 @@ export default function ExportButton({ leads, selectedIds }: ExportButtonProps) 
 
     setLoading(true)
     try {
-      const [exportRes] = await Promise.all([
+      const [exportRes, leadsRes] = await Promise.all([
         fetch('/api/export', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -35,6 +35,10 @@ export default function ExportButton({ leads, selectedIds }: ExportButtonProps) 
       ])
 
       if (!exportRes.ok) throw new Error('Error al exportar')
+      if (!leadsRes.ok) {
+        const err = await leadsRes.json()
+        console.error('Supabase save error:', err)
+      }
 
       const blob = await exportRes.blob()
       const url = URL.createObjectURL(blob)
