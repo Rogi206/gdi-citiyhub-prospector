@@ -134,7 +134,12 @@ export default function Home() {
         body: JSON.stringify({ place: lead, audit }),
       })
 
-      const analysis = analyzeRes.ok ? await analyzeRes.json() : null
+      if (!analyzeRes.ok) {
+        const errText = await analyzeRes.text()
+        throw new Error(`Analyze failed: ${errText}`)
+      }
+
+      const analysis = await analyzeRes.json()
 
       setLeads((prev) =>
         prev.map((l) =>
@@ -142,7 +147,7 @@ export default function Home() {
             ? {
                 ...l,
                 ...audit,
-                ...(analysis || {}),
+                ...analysis,
                 audit_completed_at: new Date().toISOString(),
               }
             : l
