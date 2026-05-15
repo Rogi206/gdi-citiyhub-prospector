@@ -1,0 +1,122 @@
+GUIA DE USUARIO — GDI CityHub Prospector
+=========================================
+
+¿QUÉ ES EL PROSPECTOR?
+-----------------------
+Herramienta de prospección B2B para identificar negocios locales con carencias
+digitales, analizarlos automáticamente con IA y generar scripts de venta
+personalizados listos para usar.
+
+
+1. BUSCAR NEGOCIOS
+------------------
+1. Introduce una dirección o zona en el campo de texto
+   (ej: "Calle Mayor, Madrid" o simplemente "Laredo")
+2. O pulsa el botón 📍 para usar tu ubicación actual
+3. Selecciona el tipo de negocio en el desplegable
+   (restaurantes, peluquerías, médicos, etc.)
+   - Si tu sector no aparece, selecciona "Otro (escribir)"
+     e introduce el término manualmente
+4. Ajusta el radio de búsqueda con el slider (de 200m a 5km)
+5. Pulsa "Buscar negocios"
+
+Aparecerán hasta 20 negocios de la zona con su nombre, dirección,
+teléfono, rating de Google y si tienen web o no.
+
+
+2. AUDITAR NEGOCIOS
+-------------------
+Auditar uno a uno:
+  - Haz clic en "Auditar" en la tarjeta del negocio
+
+Auditar todos de golpe:
+  - Usa el botón naranja "Auditar todos con IA" en el panel izquierdo
+
+La auditoría analiza: SSL, web responsive, Meta Pixel, Google Tag Manager,
+Instagram, Facebook, TikTok y Google Business Profile.
+Después la IA genera el diagnóstico completo.
+
+
+3. INTERPRETAR LOS RESULTADOS
+------------------------------
+PUNTUACIÓN DE OPORTUNIDAD (0-100):
+  75-100  Oportunidad muy alta — necesita todo (rojo)
+  50-74   Oportunidad alta (naranja)
+  25-49   Oportunidad media (amarillo)
+  0-24    Ya tiene buena presencia digital (verde)
+
+BADGES DE AUDITORÍA:
+  SSL         — web con certificado de seguridad (https)
+  Responsive  — web adaptada a móvil
+  Pixel       — Meta Pixel instalado
+  Instagram   — Instagram vinculado en su web
+  Facebook    — Facebook vinculado en su web
+  GBP         — Google Business Profile optimizado
+
+CARENCIAS DETECTADAS:
+  Lista de los problemas más críticos para ese negocio específico.
+
+SCRIPT DE VENTA:
+  Texto generado por IA para llamar al negocio hoy mismo.
+  Pulsa "Copiar script →" para copiarlo al portapapeles.
+
+
+4. GESTIONAR LEADS
+------------------
+ESTADOS DISPONIBLES:
+  Nuevo       — recién encontrado
+  Contactado  — ya le has llamado o escrito
+  Cualificado — tiene interés y presupuesto
+  Cerrado     — cliente ganado
+  Descartado  — no interesa
+
+NOTAS:
+  Campo de texto libre en cada tarjeta para apuntar el nombre del
+  contacto, lo que se habló, el próximo paso acordado, etc.
+
+FILTRAR Y ORDENAR:
+  - Filtrar por estado
+  - Ordenar por oportunidad, rating o nombre
+
+
+5. EXPORTAR LEADS
+-----------------
+1. Marca la casilla en las tarjetas que quieras exportar
+   (o usa "Seleccionar todos")
+2. Pulsa "Exportar seleccionados" o "Exportar todos"
+
+El Excel incluye 24 columnas: nombre, teléfono, web, auditoría completa,
+carencias, score, script de venta, estado, notas y Google Maps.
+
+Al exportar, los leads se guardan automáticamente en Supabase.
+
+
+6. FLUJO DE TRABAJO RECOMENDADO
+--------------------------------
+  1. Busca una zona + sector
+  2. Pulsa "Auditar todos con IA"
+  3. Ordena por puntuación de oportunidad
+  4. Llama con el script a los de mayor score
+  5. Apunta el resultado en Notas y cambia el estado
+  6. Exporta los más interesantes a Excel
+
+
+7. CONSEJOS DE USO
+------------------
+- Sectores con más oportunidad: restaurantes, peluquerías, talleres
+  mecánicos y clínicas suelen tener presencia digital muy deficiente
+- Score 70+: llama ese mismo día, la oportunidad es muy alta
+- Sin web propia: el 80% de los clientes buscan en Google antes de ir
+- Bajo rating: ofrece gestión de reseñas como servicio adicional
+- Busca en barrios pequeños: menos competencia entre agencias
+
+
+ACCESO
+------
+Producción : gdi-citiyhub-prospector.vercel.app
+Repositorio: github.com/Rogi206/gdi-citiyhub-prospector
+Base datos : supabase.com → proyecto gdi-cityhub → tabla leads
+
+
+=========================================
+GDI CityHub — Prospección B2B para agencias digitales
