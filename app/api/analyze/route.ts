@@ -63,17 +63,23 @@ RESPONDE ÚNICAMENTE en este JSON (sin markdown, sin explicaciones):
   "sales_hook": "Hola, llamo de GDI CityHub..."
 }`
 
-  const message = await client.messages.create({
-    model: 'claude-haiku-4-5-20251001',
-    max_tokens: 1024,
-    messages: [{ role: 'user', content: prompt }],
-  })
+  let message
+  try {
+    message = await client.messages.create({
+      model: 'claude-haiku-4-5-20251001',
+      max_tokens: 1024,
+      messages: [{ role: 'user', content: prompt }],
+    })
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    return NextResponse.json({ error: `Claude error: ${msg}` }, { status: 500 })
+  }
 
   const raw = message.content[0].type === 'text' ? message.content[0].text : ''
   const jsonMatch = raw.match(/\{[\s\S]*\}/)
 
   if (!jsonMatch) {
-    return NextResponse.json({ error: 'Error al parsear respuesta de IA' }, { status: 500 })
+    return NextResponse.json({ error: `Parse error. Raw: ${raw.slice(0, 200)}` }, { status: 500 })
   }
 
   const analysis: AIAnalysis = JSON.parse(jsonMatch[0])
