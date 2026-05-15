@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import MapSearch from '@/components/MapSearch'
 import LeadCard from '@/components/LeadCard'
 import StatsBar from '@/components/StatsBar'
@@ -55,6 +55,17 @@ export default function Home() {
   const [filterStatus, setFilterStatus] = useState<LeadStatus | 'all'>('all')
   const [sortBy, setSortBy] = useState<'score' | 'name' | 'rating'>('score')
   const [toast, setToast] = useState('')
+
+  useEffect(() => {
+    fetch('/api/leads')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.leads && data.leads.length > 0) {
+          setLeads(data.leads)
+        }
+      })
+      .catch(() => {})
+  }, [])
 
   const showToast = (msg: string) => {
     setToast(msg)
