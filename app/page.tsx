@@ -179,6 +179,10 @@ export default function Home() {
     setLeads((prev) => prev.map((l) => (l.id === id ? { ...l, status } : l)))
   }
 
+  const handleNotesChange = (id: string, notes: string) => {
+    setLeads((prev) => prev.map((l) => (l.id === id ? { ...l, notes } : l)))
+  }
+
   const toggleSelect = (id: string) => {
     setSelectedIds((prev) =>
       prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
@@ -322,6 +326,7 @@ export default function Home() {
                     lead={lead}
                     onAudit={auditLead}
                     onStatusChange={handleStatusChange}
+                    onNotesChange={handleNotesChange}
                     onCopyScript={copyScript}
                     selected={selectedIds.includes(lead.id)}
                     onSelect={toggleSelect}

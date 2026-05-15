@@ -6,6 +6,7 @@ interface LeadCardProps {
   lead: Lead
   onAudit: (lead: Lead) => void
   onStatusChange: (id: string, status: LeadStatus) => void
+  onNotesChange: (id: string, notes: string) => void
   onCopyScript: (text: string) => void
   selected: boolean
   onSelect: (id: string) => void
@@ -46,6 +47,7 @@ export default function LeadCard({
   lead,
   onAudit,
   onStatusChange,
+  onNotesChange,
   onCopyScript,
   selected,
   onSelect,
@@ -89,7 +91,9 @@ export default function LeadCard({
               <p className="text-xs text-gray-500 truncate">📍 {lead.address}</p>
             )}
             {lead.phone && (
-              <p className="text-xs text-gray-500">📞 {lead.phone}</p>
+              <a href={`tel:${lead.phone}`} className="text-xs text-gray-500 hover:text-blue-600 transition-colors">
+                📞 {lead.phone}
+              </a>
             )}
             {lead.rating && (
               <p className="text-xs text-gray-500">
@@ -160,11 +164,23 @@ export default function LeadCard({
               </button>
             </div>
           )}
+
         </div>
       )}
 
+      {/* Notes */}
+      <div className="mt-3">
+        <textarea
+          value={lead.notes || ''}
+          onChange={(e) => onNotesChange(lead.id, e.target.value)}
+          placeholder="Notas: nombre del contacto, próximo paso..."
+          rows={2}
+          className="w-full text-xs border border-gray-200 rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700 placeholder-gray-300"
+        />
+      </div>
+
       {/* Actions */}
-      <div className="mt-3 flex gap-2">
+      <div className="mt-2 flex gap-2">
         {!auditDone && (
           <button
             onClick={() => onAudit(lead)}
