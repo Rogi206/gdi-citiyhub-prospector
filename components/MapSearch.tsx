@@ -1,7 +1,25 @@
 'use client'
 
-import { useState, useCallback, useRef } from 'react'
-import { PlaceResult, SearchParams } from '@/types/lead'
+import { useState } from 'react'
+import { PlaceResult } from '@/types/lead'
+
+const SECTORES = [
+  { label: 'Todos los sectores', value: '' },
+  { label: 'Restaurantes y bares', value: 'restaurante bar' },
+  { label: 'Peluquerías y belleza', value: 'peluquería salón de belleza' },
+  { label: 'Hoteles y alojamiento', value: 'hotel alojamiento' },
+  { label: 'Fontaneros y reformas', value: 'fontanero reformas construcción' },
+  { label: 'Clínicas y médicos', value: 'clínica médico dentista' },
+  { label: 'Gimnasios', value: 'gimnasio fitness' },
+  { label: 'Tiendas y comercios', value: 'tienda comercio' },
+  { label: 'Abogados y gestorías', value: 'abogado gestoría asesoría' },
+  { label: 'Inmobiliarias', value: 'inmobiliaria' },
+  { label: 'Talleres mecánicos', value: 'taller mecánico' },
+  { label: 'Farmacias', value: 'farmacia' },
+  { label: 'Supermercados', value: 'supermercado alimentación' },
+  { label: 'Academias y formación', value: 'academia formación clases' },
+  { label: 'Otro (escribir)', value: 'custom' },
+]
 
 interface MapSearchProps {
   onResults: (results: PlaceResult[]) => void
@@ -11,7 +29,8 @@ interface MapSearchProps {
 export default function MapSearch({ onResults, onLoading }: MapSearchProps) {
   const [address, setAddress] = useState('')
   const [radius, setRadius] = useState(1000)
-  const [keyword, setKeyword] = useState('')
+  const [selectedSector, setSelectedSector] = useState('')
+  const [customKeyword, setCustomKeyword] = useState('')
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null)
   const [coordsLabel, setCoordsLabel] = useState('')
   const [error, setError] = useState('')
@@ -66,11 +85,12 @@ export default function MapSearch({ onResults, onLoading }: MapSearchProps) {
     setSearching(true)
 
     try {
+      const activeKeyword = selectedSector === 'custom' ? customKeyword : selectedSector
       const params = new URLSearchParams({
         lat: searchCoords.lat.toString(),
         lng: searchCoords.lng.toString(),
         radius: radius.toString(),
-        ...(keyword && { keyword }),
+        ...(activeKeyword && { keyword: activeKeyword }),
       })
 
       const res = await fetch(`/api/places?${params}`)
@@ -120,18 +140,29 @@ export default function MapSearch({ onResults, onLoading }: MapSearchProps) {
           )}
         </div>
 
-        {/* Keyword */}
+        {/* Sector dropdown */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
             Tipo de negocio <span className="text-gray-400 font-normal">(opcional)</span>
           </label>
-          <input
-            type="text"
-            value={keyword}
-            onChange={(e) => setKeyword(e.target.value)}
-            placeholder="Ej: restaurante, peluquería, fontanero..."
-            className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
+          <select
+            value={selectedSector}
+            onChange={(e) => setSelectedSector(e.target.value)}
+            className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          >
+            {SECTORES.map((s) => (
+              <option key={s.value} value={s.value}>{s.label}</option>
+            ))}
+          </select>
+          {selectedSector === 'custom' && (
+            <input
+              type="text"
+              value={customKeyword}
+              onChange={(e) => setCustomKeyword(e.target.value)}
+              placeholder="Ej: joyería, clínica veterinaria..."
+              className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          )}
         </div>
 
         {/* Radius */}
