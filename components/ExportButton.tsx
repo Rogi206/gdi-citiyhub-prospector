@@ -21,15 +21,22 @@ export default function ExportButton({ leads, selectedIds }: ExportButtonProps) 
 
     setLoading(true)
     try {
-      const res = await fetch('/api/export', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ leads: toExport }),
-      })
+      const [exportRes] = await Promise.all([
+        fetch('/api/export', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ leads: toExport }),
+        }),
+        fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(toExport),
+        }),
+      ])
 
-      if (!res.ok) throw new Error('Error al exportar')
+      if (!exportRes.ok) throw new Error('Error al exportar')
 
-      const blob = await res.blob()
+      const blob = await exportRes.blob()
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url

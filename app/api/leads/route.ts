@@ -25,12 +25,12 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const body = await req.json()
+  const leads = Array.isArray(body) ? body : [body]
 
   const { data, error } = await supabaseAdmin
     .from('leads')
-    .upsert(body, { onConflict: 'place_id,user_id', ignoreDuplicates: false })
+    .upsert(leads, { onConflict: 'place_id,user_id', ignoreDuplicates: false })
     .select()
-    .single()
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   return NextResponse.json(data)
